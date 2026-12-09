@@ -7,5 +7,14 @@ resource "aws_ec2_secondary_subnet" "ec2_secondary_subnets" {
   availability_zone_id = each.value.availability_zone_id
   region               = each.value.region
   tags                 = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

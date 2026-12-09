@@ -9,6 +9,10 @@ Optional:
     - availability_zone_id
     - region
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     availability_zone_id = optional(string)
     region               = optional(string)
     tags                 = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
